@@ -1,0 +1,66 @@
+name: weekly
+
+# Crawls opendata.swiss every Monday morning, scores the catalogue and publishes the site.
+# Needs a hosted Postgres, because the scores of earlier weeks must survive between runs.
+# Repository variables: POSTGRES_HOST, POSTGRES_PORT, POSTGRES_USER, POSTGRES_DB, USER_AGENT
+# Repository secret:    POSTGRES_PASSWORD
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: weekly
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    # Does nothing until the database is configured, instead of failing every week.
+    if: vars.POSTGRES_HOST != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      POSTGRES_HOST: ${{ vars.POSTGRES_HOST }}
+      POSTGRES_PORT: ${{ vars.POSTGRES_PORT || '5432' }}
+      POSTGRES_USER: ${{ vars.POSTGRES_USER }}
+      POSTGRES_DB: ${{ vars.POSTGRES_DB }}
+      POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+      PGSSLMODE: require
+      USER_AGENT: ${{ vars.USER_AGENT }}
+      KEEP_RAW_RUNS: "4"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m venv .venv && .venv/bin/pip install -r requirements.txt
+      - run: make pipeline
+      - run: .venv/bin/python -m api.export web/public/data
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build the static site
+        working-directory: web
+        env:
+          NEXT_PUBLIC_DATA: static
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+        run: npm ci && npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/out
+
+  deploy:
+    needs: pipeline
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

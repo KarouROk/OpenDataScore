@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_datasets
+    description: One row per dataset from the latest finished run.
+    columns:
+      - name: dataset_id
+        data_tests: [unique, not_null]
+      - name: title
+        data_tests: [not_null]
+      - name: org_slug
+        data_tests: [not_null]
+      - name: frequency
+        description: EU frequency code, e.g. ANNUAL. NULL when the dataset declares none.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [CONT, UPDATE_CONT, 1MIN, 5MIN, 10MIN, 15MIN, 30MIN, HOURLY, BIHOURLY,
+                         TRIHOURLY, 12HRS, DAILY, DAILY_2, WEEKLY_3, WEEKLY_2, WEEKLY, BIWEEKLY,
+                         MONTHLY_3, MONTHLY_2, MONTHLY, BIMONTHLY, QUARTERLY, ANNUAL_3, ANNUAL_2,
+                         ANNUAL, BIENNIAL, TRIENNIAL, QUADRENNIAL, QUINQUENNIAL, DECENNIAL,
+                         BIDECENNIAL, TRIDECENNIAL, IRREG, UNKNOWN, OTHER, NEVER]
+              # A new code should not stop the weekly run, only show up as a warning.
+              config:
+                severity: warn
+
+  - name: stg_resources
+    description: One row per resource of each dataset in stg_datasets.
+    columns:
+      - name: dataset_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_datasets')
+                field: dataset_id
+      - name: licence
+        description: opendata.swiss terms of use, e.g. terms_by.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [terms_open, terms_by, terms_ask, terms_by_ask]
+              config:
+                severity: warn

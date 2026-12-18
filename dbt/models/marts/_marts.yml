@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: org_scores
+    description: Median scores per organisation and run, organisations with 5+ datasets only.
+    data_tests:
+      # One row per organisation and run, without needing the dbt_utils package.
+      - unique:
+          arguments:
+            column_name: "run_id || '/' || org_slug"
+    columns:
+      - name: n_datasets
+        data_tests: [not_null]
+      - name: overall
+        data_tests: [not_null]
+
+  - name: run_summary
+    description: Headline numbers per run.
+    columns:
+      - name: run_id
+        data_tests: [unique, not_null]
+
+  - name: score_distribution
+    description: Number of datasets per 10-point band, per score and run.
+    columns:
+      - name: band
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+                quote: false

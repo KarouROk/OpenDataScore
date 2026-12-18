@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Written by crawler/crawl.py and crawler/links.py.
+    tables:
+      - name: runs
+      - name: package_pages
+      - name: link_checks
+  - name: scored
+    schema: marts
+    description: Written by crawler/score.py with the functions in crawler/scoring.py.
+    tables:
+      - name: dataset_scores

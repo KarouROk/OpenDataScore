@@ -1,0 +1,15 @@
+name: opendatascore
+version: "1.0"
+profile: opendatascore
+
+model-paths: [models]
+macro-paths: [macros]
+
+models:
+  opendatascore:
+    staging:
+      +schema: staging
+      +materialized: table
+    marts:
+      +schema: marts
+      +materialized: table
