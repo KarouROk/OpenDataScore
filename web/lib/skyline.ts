@@ -87,14 +87,14 @@ export class Skyline {
     this.scene.add(this.outline);
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = true;
-    this.controls.target.set(0, 1.5, 0); // aim at mid-height so the city sits in the middle
+    this.controls.target.set(0, 1.5, 0); // aim at mid-height so the blocks sit in the middle
     this.controls.maxPolarAngle = Math.PI * 0.47; // never look from under the ground
     this.controls.minDistance = 5;
 
     this.listen();
     this.resizeObserver.observe(container);
     this.resize();
-    this.frameCity(width);
+    this.frameView(width);
     this.renderer.setAnimationLoop(() => this.frame());
   }
 
@@ -126,7 +126,7 @@ export class Skyline {
       this.addLabel(name, new THREE.Vector3(ground.position.x, 0, rows * SPACING + 0.4));
       x += columns * SPACING + DISTRICT_GAP;
     }
-    // Centre the whole city on the origin so the camera orbits around its middle.
+    // Centre the whole layout on the origin so the camera orbits around its middle.
     const centre = new THREE.Box3().setFromObject(this.scene).getCenter(new THREE.Vector3());
     for (const child of this.scene.children) {
       if (child instanceof THREE.Mesh) child.position.sub(new THREE.Vector3(centre.x, 0, centre.z));
@@ -212,8 +212,8 @@ export class Skyline {
     for (const { label } of this.districts) label.remove();
   }
 
-  // Back the camera off until the whole width of the city fits the canvas.
-  private frameCity(width: number): void {
+  // Back the camera off until the whole width of the layout fits the canvas.
+  private frameView(width: number): void {
     const halfFov = THREE.MathUtils.degToRad(this.camera.fov / 2);
     const distance = (width * 0.55) / (Math.tan(halfFov) * this.camera.aspect);
     this.camera.position

@@ -111,16 +111,18 @@ def save(conn, targets: list[tuple], results: dict) -> None:
 def main() -> None:
     with connect() as conn:
         targets = conn.execute(TARGETS_SQL).fetchall()
-        # Several datasets can share a URL: check each URL once.
-        urls = sorted({url for _, _, url in targets})
-        hosts = {urlsplit(url).hostname for url in urls}
-        print(
-            f"checking {len(urls)} links on {len(hosts)} hosts for {len(targets)} datasets"
-        )
-        results = asyncio.run(check_all(urls))
+    # Several datasets can share a URL: check each URL once.
+    urls = sorted({url for _, _, url in targets})
+    hosts = {urlsplit(url).hostname for url in urls}
+    print(
+        f"checking {len(urls)} links on {len(hosts)} hosts for {len(targets)} datasets"
+    )
+    results = asyncio.run(check_all(urls))
+    # A fresh connection: hosted databases drop one left idle during the long check.
+    with connect() as conn:
         save(conn, targets, results)
-        failed = sum(not is_ok(status) for status, _ in results.values())
-        print(f"run {targets[0][0]}: {len(urls) - failed} ok, {failed} failed")
+    failed = sum(not is_ok(status) for status, _ in results.values())
+    print(f"run {targets[0][0]}: {len(urls) - failed} ok, {failed} failed")
 
 
 if __name__ == "__main__":

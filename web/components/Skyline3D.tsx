@@ -68,7 +68,7 @@ export default function Skyline3D({ orgs, metric, selected, onSelect }: Props) {
       ref={box}
       className="skyline-canvas"
       role="img"
-      aria-label="3D city of publishers. The table further down lists the same scores."
+      aria-label="3D view of publishers. The table further down lists the same scores."
     >
       {hover && hovered && rect && (
         <div className="tooltip" style={{ left: hover.x - rect.left + 14, top: hover.y - rect.top + 14 }}>

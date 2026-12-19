@@ -57,7 +57,7 @@ http://localhost:8000/api/docs.
 
 ## The website
 - **The four scores**: how datasets spread from 0 to 100 on each score, with the headline finding.
-- **Publishers as a city**: one 3D block per publisher, coloured by any score, with a week slider.
+- **Publishers in 3D**: one 3D block per publisher, coloured by any score, with a week slider.
 - **Publisher profile**: each score explained in a sentence from that publisher's own numbers,
   compared with the typical publisher, plus the datasets to improve first and what each one lacks.
   Profiles can be linked directly, e.g. `/#org=bfs`.

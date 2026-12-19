@@ -34,15 +34,15 @@ jobs:
       USER_AGENT: ${{ vars.USER_AGENT }}
       KEEP_RAW_RUNS: "4"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: python -m venv .venv && .venv/bin/pip install -r requirements.txt
       - run: make pipeline
       - run: .venv/bin/python -m api.export web/public/data
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
       - name: Build the static site

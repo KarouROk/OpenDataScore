@@ -92,7 +92,7 @@ export default function Page() {
           </a>
           <div className="topbar-links">
             <a href="#scores">Scores</a>
-            <a href="#city">Publishers</a>
+            <a href="#publishers">Publishers</a>
             <a href="#table">Table</a>
             <a href="#method">Method</a>
           </div>
@@ -137,9 +137,9 @@ export default function Page() {
           <ScoreCharts distribution={data.distribution} summary={summary} />
         </section>
 
-        <section className="block" id="city">
+        <section className="block" id="publishers">
           <div className="section-head">
-            <h2>{count(summary.n_orgs)} publishers as a city</h2>
+            <h2>{count(summary.n_orgs)} publishers in 3D</h2>
             <p>
               One block per publisher with five or more datasets, grouped by federal, cantonal,
               communal and other publishers. Taller blocks publish more datasets; darker blocks
