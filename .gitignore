@@ -16,7 +16,6 @@ dbt/.user.yml
 .DS_Store
 docs/notes.md
 docs/fields.md
-docs/decisions.md
 .pgdata/
 docs/sample_packages.json
 web/public/data/

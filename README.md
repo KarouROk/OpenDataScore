@@ -48,7 +48,7 @@ publisher's score is the median of its datasets.
 | Completeness | Is it described well enough to find and use? | 20% |
 
 When a part cannot be scored (for example, no update schedule), the other weights are scaled up
-to fill the gap. The reasons behind each choice are in [docs/decisions.md](docs/decisions.md).
+to fill the gap.
 
 ## Publishers in 3D
 

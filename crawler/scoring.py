@@ -1,5 +1,5 @@
 """Pure scoring functions. No database, no network.
-Rules: see docs/decisions.md. Every function returns 0-100, or None when it cannot be scored."""
+Rules: see "The four scores" in the README. Every function returns 0-100, or None when it cannot be scored."""
 
 from datetime import date
 
